@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phil Smooth | Official</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0a0a0a;
+  color:white;
+}
+
+/* NAV */
+nav{
+  position:sticky;
+  top:0;
+  background:#111;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  padding:15px;
+  border-bottom:1px solid #222;
+}
+
+nav button{
+  background:none;
+  border:none;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* BANNER */
+.banner{
+  height:70vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background-size:cover;
+  background-position:center;
+  transition:0.5s;
+  position:relative;
+}
+
+.overlay{
+  position:absolute;
+  width:100%;
+  height:70vh;
+  background:linear-gradient(to bottom, rgba(0,0,0,0.2), #0a0a0a);
+}
+
+.banner h1{
+  font-size:70px;
+  margin:0;
+  z-index:2;
+}
+
+.banner p{
+  z-index:2;
+  color:#ccc;
+}
+
+/* SECTIONS */
+section{
+  max-width:950px;
+  margin:auto;
+  padding:60px 20px;
+}
+
+h2{
+  border-left:4px solid white;
+  padding-left:10px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+}
+
+.card{
+  background:#151515;
+  padding:15px;
+  border-radius:10px;
+  border:1px solid #222;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.card:hover{
+  transform:scale(1.03);
+}
+
+/* LANGUAGE */
+.en{display:block;}
+.pt{display:none;}
+</style>
+</head>
+
+<body>
+
+<!-- LANGUAGE BUTTONS -->
+<nav>
+  <button onclick="setLang('en')">EN</button>
+  <button onclick="setLang('pt')">PT</button>
+</nav>
+
+<!-- BANNER -->
+<div class="banner" id="banner">
+  <div class="overlay"></div>
+
+  <h1 id="title">Phil Smooth</h1>
+
+  <p class="en">Hip-Hop • Melodic Trap • Alternative R&B</p>
+  <p class="pt">Hip-Hop • Trap Melódico • R&B Alternativo</p>
+
+</div>
+
+<!-- ARTIST INFO -->
+<section>
+  <h2 class="en">Artist Profile</h2>
+  <h2 class="pt">Perfil do Artista</h2>
+
+  <div style="background:#111;padding:15px;border-radius:10px;color:#bbb;line-height:1.6;">
+
+    <span class="en">
+      <b>Name:</b> Phillip John Douglass<br>
+      <b>Stage Name:</b> Phil Smooth<br>
+      <b>Genre:</b> Hip-Hop / Melodic Trap / Alternative R&B<br>
+      <b>Style:</b> Emotional, atmospheric, melodic production<br>
+      <b>Focus:</b> Storytelling, relationships, self-reflection, mood-driven sound
+    </span>
+
+    <span class="pt">
+      <b>Nome:</b> Phillip John Douglass<br>
+      <b>Nome artístico:</b> Phil Smooth<br>
+      <b>Gênero:</b> Hip-Hop / Trap Melódico / R&B Alternativo<br>
+      <b>Estilo:</b> Emocional, atmosférico e melódico<br>
+      <b>Foco:</b> Histórias, relacionamentos, reflexão e sentimento
+    </span>
+
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section>
+  <h2 class="en">Discography</h2>
+  <h2 class="pt">Discografia</h2>
+
+  <div class="grid">
+
+    <div class="card" onclick="changeSong('2 Late','Emotional reflection track','https://images.unsplash.com/photo-1520697830682-bbb6e85e2b0e')">
+      2 Late
+    </div>
+
+    <div class="card" onclick="changeSong('Fake Love','Fake emotions in relationships','https://images.unsplash.com/photo-1508704019882-f9cf37b45d6f')">
+      Fake Love
+    </div>
+
+    <div class="card" onclick="changeSong('Both Sides','Two emotional perspectives','https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4')">
+      Both Sides
+    </div>
+
+    <div class="card" onclick="changeSong('Time','Reflection on life','https://images.unsplash.com/photo-1500530855697-b586d89ba3ee')">
+      Time
+    </div>
+
+    <div class="card" onclick="changeSong('Connections','Human emotional bonds','https://images.unsplash.com/photo-1520975928316-3d2a1b8b6a2b')">
+      Connections
+    </div>
+
+    <div class="card" onclick="changeSong('Phony','Fake people energy','https://images.unsplash.com/photo-1500534314209-a25ddb2bd429')">
+      Phony
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATS -->
+<section>
+  <h2 class="en">Featured Collaborations</h2>
+  <h2 class="pt">Colaborações</h2>
+
+  <div class="grid">
+    <div class="card">Rule The World (ft.)</div>
+    <div class="card">Calm Down (ft.)</div>
+    <div class="card">Sí (ft.)</div>
+    <div class="card">High Speed (ft.)</div>
+    <div class="card">Being This Smooth (ft.)</div>
+  </div>
+</section>
+
+<script>
+
+let banner = document.getElementById("banner");
+
+/* dynamic banner */
+function changeSong(title, desc, img){
+
+  document.getElementById("title").innerText = title;
+
+  banner.style.backgroundImage = `url('${img}')`;
+}
+
+/* default banner */
+banner.style.backgroundImage =
+"url('https://images.unsplash.com/photo-1511379938547-c1f69419868d')";
+
+/* bilingual switch */
+function setLang(lang){
+
+  document.querySelectorAll('.en').forEach(e=>{
+    e.style.display = (lang==='en')?'block':'none';
+  });
+
+  document.querySelectorAll('.pt').forEach(e=>{
+    e.style.display = (lang==='pt')?'block':'none';
+  });
+}
+
+</script>
+
+</body>
+</html>
